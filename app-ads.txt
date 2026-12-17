@@ -1,0 +1,12 @@
+# app-ads.txt di Afelio. Formato IAB: <dominio della rete>, <id dell'editore>, <DIRECT|RESELLER>[, <id di certificazione>]
+# Il file deve stare alla radice del dominio indicato come sito dello sviluppatore (Marketing URL) nella scheda dell'App Store.
+# Dove si prendono le righe che mancano: Docs/Store/Sito.md, «app-ads.txt».
+
+# Dominio del proprietario (facoltativo): il dominio del sito, quando è su.
+OWNERDOMAIN=afeliofmbp.github.io
+
+# Google AdMob: editore dell'app iOS ca-app-pub-4096986004911529~6765802328 (Content/Ads/levelplay.json).
+google.com, pub-4096986004911529, DIRECT, f08c47fec0942fa0
+
+# ironSource (LevelPlay): editore dell'account (pannello di LevelPlay, Account, scheda API, Publisher ID). Formato della guida di Unity: ironsrc.com, <Publisher ID>, DIRECT
+ironsrc.com, 711819, DIRECT
