@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.afelio.game",
+      "sha256_cert_fingerprints": [
+        "3B:D1:CC:09:D5:12:17:CE:A9:FC:42:81:39:26:75:7E:A3:A5:0F:5D:98:A4:82:4F:54:5A:A7:0D:C1:C4:6A:7C"
+      ]
+    }
+  }
+]
