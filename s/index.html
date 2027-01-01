@@ -85,10 +85,10 @@ h1{font-size:34px;line-height:1.1;font-weight:600;letter-spacing:-.01em;margin-t
 <script>
 (function(){
 "use strict";
-var GAMES={"1": {"id": "andromeda", "name": {"it": "Andromeda", "en": "Andromeda", "es": "Andrómeda"}, "unit": {"it": "Giri", "en": "Turns", "es": "Vueltas"}, "colour": "#a99bff"}, "2": {"id": "accretion", "name": {"it": "Accrezione", "en": "Accretion", "es": "Acreción"}, "unit": {"it": "Punti", "en": "Points", "es": "Puntos"}, "colour": "#ffb35c"}, "3": {"id": "comet", "name": {"it": "Cometa", "en": "Comet", "es": "Cometa"}, "unit": {"it": "Salti", "en": "Leaps", "es": "Saltos"}, "colour": "#4cc4ff"}, "4": {"id": "slingshot", "name": {"it": "Fionda", "en": "Slingshot", "es": "Honda"}, "unit": {"it": "Cieli", "en": "Skies", "es": "Cielos"}, "colour": "#5fe0ae"}},WORDS={"it": {"ask": "Riesci a battermi?", "open": "Apri in Afelio", "again": "Appena installato, tocca di nuovo il link.", "phone": "Apri il link dal telefono per giocare.", "broken": "Link incompleto"}, "en": {"ask": "Can you beat me?", "open": "Open in Afelio", "again": "Once installed, tap the link again.", "phone": "Open the link on your phone to play.", "broken": "Incomplete link"}, "es": {"ask": "¿Puedes superarme?", "open": "Abrir en Afelio", "again": "Cuando lo instales, toca el enlace otra vez.", "phone": "Abre el enlace en tu teléfono para jugar.", "broken": "Enlace incompleto"}},SCHEME="afelio://s/",FORMAT=1;
+var GAMES={"1": {"id": "andromeda", "name": {"it": "Andromeda", "en": "Andromeda", "es": "Andrómeda"}, "unit": {"it": "Punti", "en": "Points", "es": "Puntos"}, "colour": "#a99bff"}, "2": {"id": "accretion", "name": {"it": "Accrezione", "en": "Accretion", "es": "Acreción"}, "unit": {"it": "Punti", "en": "Points", "es": "Puntos"}, "colour": "#ffb35c"}, "3": {"id": "comet", "name": {"it": "Cometa", "en": "Comet", "es": "Cometa"}, "unit": {"it": "Salti", "en": "Leaps", "es": "Saltos"}, "colour": "#4cc4ff"}, "4": {"id": "slingshot", "name": {"it": "Fionda", "en": "Slingshot", "es": "Honda"}, "unit": {"it": "Punti", "en": "Points", "es": "Puntos"}, "colour": "#5fe0ae"}},WORDS={"it": {"ask": "Riesci a battermi?", "open": "Apri in Afelio", "again": "Appena installato, tocca di nuovo il link.", "phone": "Apri il link dal telefono per giocare.", "broken": "Link incompleto"}, "en": {"ask": "Can you beat me?", "open": "Open in Afelio", "again": "Once installed, tap the link again.", "phone": "Open the link on your phone to play.", "broken": "Incomplete link"}, "es": {"ask": "¿Puedes superarme?", "open": "Abrir en Afelio", "again": "Cuando lo instales, toca el enlace otra vez.", "phone": "Abre el enlace en tu teléfono para jugar.", "broken": "Enlace incompleto"}},SCHEME="afelio://s/",FORMAT=2;
 function byId(id){return document.getElementById(id)}
 function show(id,text){var piece=byId(id);piece.textContent=text;piece.hidden=false}
-// the game's own code (Events/Challenges/ChallengeCode.cs): format, game, version, eight bytes of world, score, CRC-16
+// the game's own code (Events/Challenges/ChallengeCode.cs): format, game, version, eight bytes of world, level, score, CRC-16; the first format has no level
 function read(code){
  if(!/^[A-Za-z0-9_-]{8,64}$/.test(code))return null;
  var bytes;
@@ -96,10 +96,10 @@ function read(code){
  var crc=0xffff,end=bytes.length-2;
  for(var i=0;i<end;i++){crc^=bytes[i]<<8;for(var b=0;b<8;b++)crc=(crc&0x8000?crc<<1^0x1021:crc<<1)&0xffff}
  if(end<4||crc!==(bytes[end]<<8|bytes[end+1]))return null;
- if(bytes[0]!==FORMAT)return {};
+ if(bytes[0]!==FORMAT&&bytes[0]!==1)return {};
  var at=2;
  function number(){var value=0,scale=1,part;do{if(at>=end)return NaN;part=bytes[at++];value+=(part&127)*scale;scale*=128}while(part&128);return value}
- number();at+=8;
+ number();at+=8;if(bytes[0]!==1)number();
  var score=number();
  return at===end&&score<=Number.MAX_SAFE_INTEGER?{game:GAMES[bytes[1]],score:score}:{};
 }
